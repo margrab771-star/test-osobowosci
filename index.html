@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSYCHE.OS - System 64 Typów Osobowości (Model Typologii Jungowskiej)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3.6">
+</head>
+<body>
+
+  <!-- NAWIGACJA GŁÓWNA -->
+  <nav class="app-nav">
+    <div class="brand-container">
+      <div class="brand-logo-icon">Ψ</div>
+      <div>
+        <span class="brand-name">PSYCHE.OS</span>
+        <span class="brand-badge">Typologia Jungowska 64 Typów v3.5</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost btn-back-home" type="button">Ekran Startowy</button>
+    </div>
+  </nav>
+
+  <!-- GŁÓWNY KONTENER APLIKACJI -->
+  <main class="main-wrapper">
+
+    <!-- ================= EKRAN 1: START / WYBÓR WARIANTU ================= -->
+    <div class="screen-view active" id="screen-intro">
+      <header class="hero-header">
+        <div class="hero-pill">SYSTEM 64 TYPÓW OSOBOWOŚCI • MODEL TYPOLOGII JUNGOWSKIEJ</div>
+        <h1 class="hero-title">Wielowymiarowy Inwentarz Psychometryczny</h1>
+        <p class="hero-lead">
+          Zaawansowane narzędzie diagnostyczno-rozwojowe integrujące System 64 Typów Osobowości (oparty na paradygmacie typologii analitycznej Carla Gustava Junga z wymiarami Asertywny/Turbulentny oraz Kooperatywny/Autonomiczny), 8-funkcyjny model Cienia Johna Beebe'a, dynamikę Enneagramu ze skrzydłami, Model Wielkiej Piątki (OCEAN Costy & McCrae), 12 archetypów Carol Pearson oraz Matrycę 34 Talentów i Predyspozycji Zawodowych.
+        </p>
+      </header>
+
+      <!-- AUTO-SAVE: BANNER WZNOWIENIA TESTU -->
+      <div id="resume-test-banner" class="resume-test-banner" style="display: none;">
+        <div class="resume-banner-left">
+          <div class="resume-icon-badge">⏱️</div>
+          <div>
+            <h4 class="resume-title">Wykryto niezakończone badanie w toku</h4>
+            <p class="resume-text" id="resume-banner-desc">Wariant: Szczegółowy • Pytanie 42 z 200 (postęp zachowany w pamięci przeglądarki)</p>
+          </div>
+        </div>
+        <div class="resume-banner-actions">
+          <button class="btn-primary-cyan btn-resume-action" id="btn-resume-quiz" type="button">Kontynuuj badanie →</button>
+          <button class="btn-ghost btn-resume-discard" id="btn-discard-quiz" type="button">Zacznij od nowa</button>
+        </div>
+      </div>
+
+      <!-- WYBÓR DWÓCH ŚCIEŻEK TESTU -->
+      <div class="track-selection-grid">
+        <!-- WARIANT 1: SZYBKI (50 PYTAŃ) -->
+        <div class="track-card">
+          <span class="track-badge-top badge-quick">Wariant 1</span>
+          <div class="track-content">
+            <h3>Test Podstawowy (Szybki)</h3>
+            <div class="track-meta-row">
+              <span class="track-meta-item">⏱ ~8–12 minut</span>
+              <span class="track-meta-item">📊 50 pytań</span>
+            </div>
+            <p class="track-desc">
+              Skondensowany arkusz diagnostyczny o pełnej symetrii matematycznej, pozwalający na szybkie wyznaczenie typu osobowości, podstawowych tendencji Enneagramu oraz ogólnego profilu cech.
+            </p>
+            <ul class="track-features-list">
+              <li>Szybka orientacja w aparacie kognitywnym</li>
+              <li>Wstępne oszacowanie typu bazowego</li>
+              <li>Podstawowe dopasowanie postaci historycznych</li>
+            </ul>
+          </div>
+          <button class="btn-start-track btn-primary-purple" id="btn-track-quick" type="button">
+            Rozpocznij Test Szybki (50 Pytań) →
+          </button>
+        </div>
+
+        <!-- WARIANT 2: SZCZEGÓŁOWY (200 PYTAŃ) - PEŁNA PRECYZJA -->
+        <div class="track-card recommended">
+          <span class="track-badge-top badge-deep">Wariant 2 • Pełna Precyzja</span>
+          <div class="track-content">
+            <h3>Test Szczegółowy (200 Pytań)</h3>
+            <div class="track-meta-row">
+              <span class="track-meta-item">⏱ ~25–35 minut</span>
+              <span class="track-meta-item">🔬 Dokładnie 200 pytań</span>
+            </div>
+            <p class="track-desc">
+              Maksymalnie pogłębiona, zrównoważona dekonstrukcja psychometryczna badająca subtelne fasetki cech, dynamikę Cienia Beebe'a, rozkład Matrycy 34 Talentów oraz wektorowe dopasowanie z bazy 220+ postaci.
+            </p>
+            <ul class="track-features-list">
+              <li>Pełny stos 8 funkcji Beebe'a (Ego + Cień)</li>
+              <li>Dokładne wykrywanie skrzydeł Enneagramu i triad</li>
+              <li>Fasety Big Five (OCEAN) i 12 archetypów Pearsona</li>
+              <li><strong>Funkcja pomijania pytań bez zniekształceń wag</strong></li>
+              <li>Matryca 34 Talentów i Predyspozycji Zawodowych w 4 domenach</li>
+            </ul>
+          </div>
+          <button class="btn-start-track btn-primary-cyan" id="btn-track-detailed" type="button">
+            Rozpocznij Test Szczegółowy (200 Pytań) →
+          </button>
+        </div>
+      </div>
+
+      <!-- SZYBKA WERYFIKACJA / DEMO -->
+      <div class="quick-test-section">
+        <div class="demo-title">⚡ Szybka Weryfikacja Wyników (Tryby Demo):</div>
+        <div class="demo-buttons-group">
+          <button class="btn-demo-pill" id="demo-intj-quick" type="button">Demo INTJ (Szybki 50Q)</button>
+          <button class="btn-demo-pill" id="demo-intj-200" type="button">Demo INTJ (Szczegółowy 200Q)</button>
+          <button class="btn-demo-pill" id="demo-enfp" type="button">Demo ENFP</button>
+          <button class="btn-demo-pill" id="demo-entj" type="button">Demo ENTJ</button>
+          <button class="btn-demo-pill" id="demo-random" type="button">Losowe Odpowiedzi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= EKRAN 2: PRZEBIEG KWESTIONARIUSZA ================= -->
+    <div class="screen-view" id="screen-quiz">
+      <div class="quiz-top-bar">
+        <span class="brand-badge" id="quiz-track-badge">Wariant Testu</span>
+        <div class="quiz-progress-info">
+          <div class="quiz-counter" id="quiz-counter">1 <span>/ 200</span></div>
+          <span class="brand-badge" id="quiz-skipped-counter" style="background: rgba(245,158,11,0.15); color: #f59e0b; border-color: rgba(245,158,11,0.3);">Pominięte: 0</span>
+        </div>
+        <button class="btn-ghost" id="btn-finish-early" type="button">Zakończ Wcześniej</button>
+      </div>
+
+      <div class="quiz-progress-bar-container">
+        <div class="quiz-progress-bar-fill" id="quiz-progress-fill"></div>
+      </div>
+
+      <!-- KARTA BIEŻĄCEGO PYTANIA -->
+      <div class="question-focus-card">
+        <span class="question-tag" id="question-number-tag">Pytanie 1 z 200</span>
+        <h2 class="question-text" id="question-text">Treść pytania psychometrycznego...</h2>
+
+        <!-- PODPOWIEDŹ PROSTYM JĘZYKIEM (I) -->
+        <div class="question-hint-wrapper">
+          <button class="btn-question-hint-toggle" id="btn-toggle-hint" type="button">
+            <span class="hint-toggle-icon">💡</span> Wyjaśnij prościej
+          </button>
+          <div class="question-hint-box" id="question-hint-box" style="display: none;">
+            <div class="hint-box-header">
+              <span class="hint-badge">💡 Wytłumaczenie na przykładzie z życia:</span>
+            </div>
+            <p class="hint-box-text" id="question-hint-text"></p>
+          </div>
+        </div>
+
+        <!-- SKALA LIKERTA - (SYMETRIA: 1=-2, 2=-1, 3=0, 4=+1, 5=+2) -->
+        <div class="likert-scale-grid">
+          <button class="btn-likert" data-value="1" type="button">
+            <span class="likert-num">1</span>
+            <span class="likert-label">Zdecydowanie się nie zgadzam</span>
+          </button>
+          <button class="btn-likert" data-value="2" type="button">
+            <span class="likert-num">2</span>
+            <span class="likert-label">Raczej się nie zgadzam</span>
+          </button>
+          <button class="btn-likert" data-value="3" type="button">
+            <span class="likert-num">3</span>
+            <span class="likert-label">Neutralnie / Trudno ocenić</span>
+          </button>
+          <button class="btn-likert" data-value="4" type="button">
+            <span class="likert-num">4</span>
+            <span class="likert-label">Raczej się zgadzam</span>
+          </button>
+          <button class="btn-likert" data-value="5" type="button">
+            <span class="likert-num">5</span>
+            <span class="likert-label">Zdecydowanie się zgadzam</span>
+          </button>
+        </div>
+
+        <!-- PRZYCISK POMIŃ PYTANIE -->
+        <div class="skip-action-wrapper">
+          <button class="btn-skip-question" id="btn-skip-question" type="button" title="Pominięcie pytania wyklucza je z mianownika wag, zachowując bezwzględną proporcjonalność">
+            <span>⊘ Pomiń pytanie / Nie wiem</span>
+          </button>
+        </div>
+
+        <!-- SKRÓTY KLAWISZOWE (DESKTOP) -->
+        <div class="quiz-shortcuts-legend">
+          <span class="shortcut-pill"><kbd>1</kbd>–<kbd>5</kbd> Odpowiedź</span>
+          <span class="shortcut-pill"><kbd>←</kbd> Cofnij pytanie</span>
+          <span class="shortcut-pill"><kbd>S</kbd> / <kbd>Spacja</kbd> Pomiń</span>
+        </div>
+      </div>
+
+      <!-- NAWIGACJA POPRZEDNIE / NASTĘPNE -->
+      <div class="quiz-nav-controls">
+        <button class="btn-nav" id="btn-prev-question" type="button">← Poprzednie</button>
+        <button class="btn-ghost btn-back-home" type="button">Anuluj i wróć</button>
+        <button class="btn-nav" id="btn-next-question" type="button">Następne →</button>
+      </div>
+    </div>
+
+    <!-- ================= EKRAN 3: WYNIKI ================= -->
+    <div class="screen-view" id="screen-results">
+      <header class="results-header-banner">
+        <span class="results-badge">Diagnoza Psychometryczna Zakończona</span>
+        <h1 class="results-title">Twoja Architektura Psychodynamiczna</h1>
+        <p class="sec-sublead">Poniżej przedstawiono podstawowy profil tożsamości kognitywnej.</p>
+      </header>
+
+      <!-- GÓRNA SEKCJA: FUNDAMENT KOGNITYWNY (ZAWSZE TYLKO 4 LITERY TYPU BAZOWEGO) -->
+      <div class="mbti-hero-card" id="mbti-preview-card">
+        <div class="mbti-hero-core-box">
+          <span class="mbti-core-badge">Rdzenny Typ Kognitywny</span>
+          <div class="mbti-big-code" id="res-mbti-code">INFP</div>
+          <div class="mbti-type-title" id="res-mbti-name">Pośrednik</div>
+          <div class="mbti-type-motto" id="res-mbti-title">„Idealistyczny Twórca”</div>
+          <div class="mbti-motto-quote" id="res-mbti-motto"></div>
+        </div>
+        <div class="mbti-hero-desc-box">
+          <h3 class="mbti-desc-heading">Fundament Kognitywno-Behawioralny</h3>
+          <p class="mbti-desc-text" id="res-mbti-desc">
+            Twój aparat kognitywny wykazuje silną preferencję dla tego typu bazowego.
+          </p>
+          <div class="mbti-teaser-card" id="mbti-locked-teaser">
+            <div class="mbti-teaser-title">
+              <span class="teaser-lock-icon">🔒</span> Pełna Analiza 64-Typowa i Profil Wektorowy są zablokowane
+            </div>
+            <p class="mbti-teaser-p">
+              Zidentyfikowano Twój rdzenny typ bazowy. Aby odsłonić <strong>pełny 6-literowy profil behawioralny</strong>, szczegółowy <strong>rozkład 6 osi cech</strong>, <strong>dopasowanie 2 postaci historycznych</strong>, <strong>8 funkcji Cienia Beebe'a</strong> oraz <strong>Matrycę 34 Talentów</strong>, przejdź do poniższej sekcji płatności.
+            </p>
+            <a href="#paywall-gate-card" class="btn-jump-to-gate">Odblokuj Pełny Raport Poniżej ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= STRIPE CHECKOUT PAYWALL (ZGODNOŚĆ Z OMNIBUS, PRAWO KONSUMENCKIE, RODO) ================= -->
+      <div class="paywall-gate-card" id="paywall-gate-card">
+        <div class="paywall-badge-top">💎 RAPORT PREMIUM • DEKONSTRUKCJA 64 TYPÓW</div>
+        <h2 class="paywall-title">Odblokuj Pełną Architekturę Psychodynamiczną</h2>
+        <p class="paywall-sub">
+          Twój 4-literowy fundament kognitywny został pomyślnie zidentyfikowany powyżej. Uzyskaj natychmiastowy dostęp do pełnego profilu 64-typowego, 8 funkcji Cienia, 2 postaci historycznych, Wielkiej Piątki oraz Matrycy 34 Talentów.
+        </p>
+
+        <!-- KORZYŚCI PO ODBLOKOWANIU -->
+        <div class="paywall-benefits-grid">
+          <div class="paywall-benefit-item">
+            <span class="benefit-check">✓</span>
+            <div><strong>Pełny 6-literowy kod profilu</strong> (np. INTJ-AS, INFP-TC) wraz z dekonstrukcją Wymiarów 5 i 6</div>
+          </div>
+          <div class="paywall-benefit-item">
+            <span class="benefit-check">✓</span>
+            <div><strong>Rozkład 6 Osi Psychometrycznych</strong> (dokładne percentyle % na skali)</div>
+          </div>
+          <div class="paywall-benefit-item">
+            <span class="benefit-check">✓</span>
+            <div><strong>Dopasowanie 2 postaci (męska i żeńska)</strong> wyselekcjonowanych wektorowo z bazy 220+ osób</div>
+          </div>
+          <div class="paywall-benefit-item">
+            <span class="benefit-check">✓</span>
+            <div><strong>8 Funkcji Kognitywnych Beebe'a</strong> (Kompleks świadomego Ego + nieświadomego Cienia)</div>
+          </div>
+          <div class="paywall-benefit-item">
+            <span class="benefit-check">✓</span>
+            <div><strong>Zaawansowana Dynamika Enneagramu</strong> (rdzenny typ, skrzydła Wings, triady i rozkład 9 typów)</div>
+          </div>
+          <div class="paywall-benefit-item">
+            <span class="benefit-check">✓</span>
+            <div><strong>Model Wielkiej Piątki (Big Five / OCEAN)</strong> z podziałem na fasetki cech psychologicznych</div>
+          </div>
+          <div class="paywall-benefit-item">
+            <span class="benefit-check">✓</span>
+            <div><strong>12 Archetypów Pearsona</strong> z wyznaczeniem dominującego i wspierającego mitu osobistego</div>
+          </div>
+          <div class="paywall-benefit-item">
+            <span class="benefit-check">✓</span>
+            <div><strong>Matryca 34 Talentów i Predyspozycji</strong> uszeregowana w 4 domenach z wyróżnieniem TOP 5</div>
+          </div>
+          <div class="paywall-benefit-item">
+            <span class="benefit-check">✓</span>
+            <div><strong>Certyfikowany Raport Diagnostyczny PDF</strong> gotowy do pobrania lub natychmiastowego druku</div>
+          </div>
+        </div>
+
+        <!-- SEKCJA CENOWA I OMNIBUS -->
+        <div class="paywall-pricing-box">
+          <div class="price-display-row">
+            <span class="price-strikethrough" id="paywall-old-price" style="display: none;">50,00 zł</span>
+            <span class="price-current" id="paywall-current-price">50,00 zł</span>
+            <span class="price-type-pill">Opłata jednorazowa • Dożywotni dostęp</span>
+          </div>
+          <div class="omnibus-notice-line" id="paywall-omnibus-text">
+            Najniższa cena z 30 dni przed obniżką: 50,00 zł
+          </div>
+        </div>
+
+        <!-- FORMULARZ KODU RABATOWEGO -->
+        <div class="discount-code-section">
+          <div class="discount-input-group">
+            <input type="text" class="discount-input" id="input-discount-code" placeholder="Kod rabatowy (np. START50)" autocomplete="off" spellcheck="false">
+            <button type="button" class="btn-apply-discount" id="btn-apply-discount">Zastosuj rabat</button>
+          </div>
+          <div class="discount-feedback" id="discount-feedback-msg"></div>
+        </div>
+
+        <!-- WYMAGANE ZGODY PRAWNE (PRAWO POLSKIE I UE) -->
+        <div class="paywall-legal-consents">
+          <label class="paywall-checkbox-row" for="chk-accept-terms">
+            <input type="checkbox" id="chk-accept-terms" required>
+            <span class="paywall-checkbox-text">
+              Akceptuję <a href="javascript:void(0)" class="legal-inline-link link-open-terms">Regulamin Serwisu</a> oraz <a href="javascript:void(0)" class="legal-inline-link link-open-privacy">Politykę Prywatności i RODO</a>.
+            </span>
+          </label>
+
+          <label class="paywall-checkbox-row" for="chk-accept-digital-waiver">
+            <input type="checkbox" id="chk-accept-digital-waiver" required>
+            <span class="paywall-checkbox-text">
+              Wyrażam zgodę na natychmiastowe spełnienie świadczenia (dostarczenie treści cyfrowej przed upływem terminu do odstąpienia od umowy) i przyjmuję do wiadomości, że w ten sposób tracę prawo do odstąpienia od umowy zgodnie z art. 38 pkt 13 Ustawy o prawach konsumenta.
+            </span>
+          </label>
+        </div>
+
+        <!-- GŁÓWNY PRZYCISK PŁATNOŚCI STRIPE -->
+        <div class="paywall-checkout-action">
+          <button type="button" class="btn-stripe-checkout" id="btn-stripe-pay" disabled>
+            <span class="stripe-btn-icon">💳</span>
+            <span class="stripe-btn-text" id="btn-stripe-text">Przejdź do bezpiecznej płatności Stripe (50,00 zł) →</span>
+          </button>
+          <div class="stripe-security-badge">
+            🔒 Szyfrowane połączenie 256-bit SSL • Płatność obsługiwana przez Stripe Payments
+          </div>
+        </div>
+
+        <!-- PANEL DOSTĘPU ADMINISTRATORSKIEGO / PROMO -->
+        <div class="admin-bypass-accordion">
+          <button type="button" class="btn-toggle-admin-code" id="btn-toggle-admin-code">
+            Posiadasz kod promocyjny lub dostęp administratorski? Wpisz tutaj ↓
+          </button>
+          <div class="admin-code-panel" id="admin-code-panel" style="display: none;">
+            <div class="admin-code-row">
+              <input type="text" class="gate-input" id="input-verify-code" placeholder="Wpisz kod (np. ADMIN2026 lub kod z maila)" autocomplete="off" spellcheck="false">
+              <button class="btn-unlock" id="btn-verify-code" type="button">Odblokuj</button>
+            </div>
+            <div class="admin-status-msg" id="admin-status-msg"></div>
+          </div>
+        </div>
+
+        <!-- BANNER AKTYWNEJ AUTORYZACJI -->
+        <div class="gate-unlocked-state" id="gate-unlocked-state">
+          ✓ Dostęp aktywny: Wszystkie moduły analityczne 64-typowe, dopasowane postacie i raport PDF zostały pomyślnie odblokowane.
+        </div>
+      </div>
+
+      <!-- ================= KONTENER ZABLOKOWANY (POZOSTAJE PUSTY W DOM DO CZASU POPRAWNEJ AUTORYZACJI) ================= -->
+      <div class="locked-content-container is-locked" id="locked-content-container">
+
+        <!-- GŁÓWNA KARTA ODBLOKOWANA: PEŁNY PROFIL 64-TYPOWY (6 LITER + 2 DODATKOWE WYMIARY + 6 OSI) -->
+        <div class="results-section-card full-64type-card" id="full-64type-section">
+          <div class="full-64type-top-pill">
+            <span class="head-pill-pulse"></span>
+            PEŁNY PROFIL 64-TYPOWY • DEKONSTRUKCJA KOGNITYWNA
+          </div>
+          
+          <div class="full-64type-header-grid">
+            <div class="full-64type-code-panel">
+              <span class="full-64type-label">Zautoryzowany Pełny Kod 6-Literowy</span>
+              <div class="full-64type-big-code" id="res-mbti-6code">INFP-TC</div>
+              <div class="full-64type-name" id="res-mbti-6name">Pośrednik • Turbulentny Kooperatywny</div>
+            </div>
+            <div class="full-64type-dimensions-panel">
+              <h4 class="dimensions-panel-title">Dekonstrukcja Dodatkowych Wymiarów (Wymiar 5 & 6)</h4>
+              <div class="full-64type-dimensions-grid" id="res-dim-subtypes">
+                <!-- Wstrzykiwane przez JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- WYKRES 6 OSI PSYCHOMETRYCZNYCH -->
+          <div class="six-axes-wrapper">
+            <h3 class="six-axes-title">Rozkład 6 Osi Psychometrycznych (Wektor Tożsamości)</h3>
+            <div class="mbti-dichotomies-list" id="dicho-container">
+              <!-- Wstrzykiwane przez JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SEKCJA DOPASOWANYCH POSTACI (POJAWIA SIĘ DOPIERO PO KODZIE) -->
+        <section class="celebrity-match-section" id="celeb-section-wrapper" style="display: none;">
+          <h2 class="sec-headline">🏛️ Dopasowane Postacie Historyczne i Współczesne (Baza 220+)</h2>
+          <p class="sec-sublead">Wektorowy algorytm podobieństwa wyselekcjonował z bazy 220+ znanych postaci 1 postać męską i 1 żeńską o najwyższej zgodności wielowymiarowej:</p>
+          
+          <div class="celeb-grid-pair">
+            <div class="celeb-card male-card" id="celeb-male-card"></div>
+            <div class="celeb-card female-card" id="celeb-female-card"></div>
+          </div>
+        </section>
+
+        <!-- 1. FUNKCJE KOGNITYWNE (BEEBE) -->
+        <div class="results-section-card">
+          <span class="section-head-pill">Model Psychodynamiczny</span>
+          <h2 class="section-head-title">1. Architektura 8 Funkcji Kognitywnych (John Beebe)</h2>
+          <p class="section-head-desc">
+            Hierarchia aparatu poznawczego podzielona na operacyjne Ego (Bohater, Rodzic, Dziecko, Anima) oraz nieświadomy Cień (Przeciwnik, Senex, Oszust, Demon).
+          </p>
+          <div class="beebe-two-col">
+            <div>
+              <h4 style="color: var(--color-cyan); font-size: 13.5px; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1px;">Kompleks Ego (Świadomość)</h4>
+              <div id="beebe-ego-stack"></div>
+            </div>
+            <div>
+              <h4 style="color: var(--color-amber); font-size: 13.5px; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1px;">Kompleks Cienia (Nieświadomość)</h4>
+              <div id="beebe-shadow-stack"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. ENNEAGRAM ZE SKRZYDŁAMI -->
+        <div class="results-section-card">
+          <span class="section-head-pill">Typologia Motywacyjna</span>
+          <h2 class="section-head-title">2. Enneagram Motywacji i Skrzydeł (Wings)</h2>
+          <p class="section-head-desc">
+            Podstawowy mechanizm obronny, rdzenny lęk, pragnienie oraz energetyczny rozkład wszystkich 9 typów osobowości.
+          </p>
+
+          <!-- KARTA WPROWADZAJĄCA DLA LAIKA -->
+          <div class="edu-explain-box">
+            <div class="edu-box-icon">💡</div>
+            <div class="edu-box-text">
+              <strong>Czym jest Enneagram i jak czytać skrzydła?</strong>
+              Enneagram bada głębokie, podświadome motywacje, lęki i mechanizmy obronne. Główny numer określa Twój rdzenny filtr psychiczny, a skrzydło (np. <strong>5w4</strong>) pokazuje, jak sąsiedni typ modyfikuje i wzbogaca Twój styl działania – nadając Twojej osobowości unikalny odcień.
+            </div>
+          </div>
+
+          <!-- GŁÓWNY BANNER ENNEAGRAMU -->
+          <div class="ennea-hero-banner-box">
+            <div id="ennea-hero-core" style="text-align: center; min-width: 100px;"></div>
+            <div id="ennea-hero-info"></div>
+          </div>
+
+          <!-- POGŁĘBIONA ANALIZA MOTYWACJI I PUŁAPEK -->
+          <div id="ennea-rich-analysis" class="ennea-rich-analysis-container"></div>
+
+          <!-- PEŁNY ROZKŁAD WSZYSTKICH 9 TYPÓW -->
+          <h4 class="ennea-distrib-title">Rozkład Energetyczny Wszystkich 9 Typów Enneagramu:</h4>
+          <div class="ennea-score-grid" id="ennea-distribution-grid"></div>
+        </div>
+
+        <!-- 3. WIELKA PIĄTKA (BIG 5 / OCEAN) -->
+        <div class="results-section-card">
+          <span class="section-head-pill">Paradygmat Cech (Costa & McCrae)</span>
+          <h2 class="section-head-title">3. Model Wielkiej Piątki (Big Five / OCEAN)</h2>
+          <p class="section-head-desc">
+            Znormalizowane wyniki percentylowe (0–100%) wraz z fasetami psychologicznymi dla pięciu głównych osi cech osobowości.
+          </p>
+          <div id="ocean-cards-container"></div>
+        </div>
+
+        <!-- 4. DOMINUJĄCE ARCHETYPY -->
+        <div class="results-section-card">
+          <span class="section-head-pill">Archetypy Nieświadomości Zbiorowej</span>
+          <h2 class="section-head-title">4. Dominujące Archetypy Psychologiczne (Carol Pearson)</h2>
+          <p class="section-head-desc">
+            Mity przewodnie i struktury tożsamości organizujące życiową narrację, dążenia oraz adaptację do wyzwań.
+          </p>
+
+          <!-- KARTA WPROWADZAJĄCA DLA LAIKA -->
+          <div class="edu-explain-box">
+            <div class="edu-box-icon">🏛️</div>
+            <div class="edu-box-text">
+              <strong>Czym są archetypy osobowości?</strong>
+              Archetypy to uniwersalne wzorce narracyjne i matryce tożsamości obecne w ludzkiej psychice (zgodnie z psychologią analityczną C.G. Junga i Carol Pearson). Określają Twój nadrzędny mit osobisty, supermoce/dary, z jakimi wchodzisz w relacje i wyzwania, oraz nieświadome cienie, które mogą prowadzić do błędów decyzyjnych.
+            </div>
+          </div>
+
+          <div id="archetypes-unlocked-container"></div>
+        </div>
+
+        <!-- 5. MATRYCA 34 TALENTÓW I PREDYSPOZYCJI ZAWODOWYCH -->
+        <div class="results-section-card">
+          <span class="section-head-pill" style="color: var(--color-purple);">Predyspozycje Zawodowe</span>
+          <h2 class="section-head-title">5. Matryca 34 Talentów i Predyspozycji Zawodowych</h2>
+          <p class="section-head-desc">
+            Uszeregowany ranking wszystkich 34 talentów predyspozycji zawodowych wyliczony algorytmicznie na podstawie korelacji cech Big 5, funkcji kognitywnych i profilu odpowiedzi. Podział na 4 domeny z wyodrębnieniem TOP 5.
+          </p>
+
+          <div class="gallup-matrix-container">
+            <!-- LEGENDA 4 DOMEN -->
+            <div class="gallup-domains-legend">
+              <div class="domain-legend-card domain-executing">
+                <strong>Wykonywanie (Executing)</strong>
+                <span>Materializacja idei w konkretne rezultaty i operacyjny porządek.</span>
+              </div>
+              <div class="domain-legend-card domain-influencing">
+                <strong>Wpływanie (Influencing)</strong>
+                <span>Przejmowanie inicjatywy, inspirowanie i przekonywanie.</span>
+              </div>
+              <div class="domain-legend-card domain-relationship">
+                <strong>Budowanie Relacji (Relationship)</strong>
+                <span>Spajanie grupy, empatia i budowanie głębokich więzi.</span>
+              </div>
+              <div class="domain-legend-card domain-strategic">
+                <strong>Myślenie Strategiczne (Strategic)</strong>
+                <span>Analiza danych, przewidywanie scenariuszy i innowacje koncepcyjne.</span>
+              </div>
+            </div>
+
+            <!-- TOP 5 DOMINUJĄCE TALENTY -->
+            <div>
+              <div class="gallup-tier-headline" style="color: var(--color-cyan);">⭐ TOP 5 DOMINUJĄCYCH TALENTÓW (Twój Rdzeń Potencjału)</div>
+              <div class="gallup-top5-grid" id="gallup-top5-container"></div>
+            </div>
+
+            <!-- TALENTY WSPIERAJĄCE (MIEJSCA 6–10) -->
+            <div>
+              <div class="gallup-tier-headline" style="color: var(--color-purple);">🔷 TALENTY WSPIERAJĄCE (Miejsca 6–10)</div>
+              <div class="gallup-supporting-grid" id="gallup-supporting-container"></div>
+            </div>
+
+            <!-- POZOSTAŁE TALENTY (MIEJSCA 11–34) -->
+            <div class="gallup-remaining-table">
+              <div class="gallup-tier-headline" style="color: var(--text-secondary); font-size: 13.5px;">POZOSTAŁE TALENTY MATRYCY (Miejsca 11–34)</div>
+              <div class="remaining-talents-grid" id="gallup-remaining-container"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PASEK AKCJI RAPORTU -->
+      <div class="report-action-bar">
+        <div class="action-bar-left">
+          <h4>Oficjalny Raport Kognitywno-Strukturalny</h4>
+          <p>Wygeneruj dokument gotowy do druku lub zapisu do formatu PDF zawierający ściśle 5 kluczowych sekcji.</p>
+        </div>
+        <div class="action-bar-buttons">
+          <button class="btn-report-download" id="btn-open-report-modal" type="button" disabled style="opacity: 0.5; cursor: not-allowed;">
+            <span>📄 Pobierz Pełny Raport (PDF / Drukuj)</span>
+          </button>
+          <button class="btn-ghost btn-back-home" type="button">Wypełnij Test Ponownie</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= STOPKA APLIKACJI Z NOTĄ PRAWNĄ I LINKAMI RODO ================= -->
+  <footer class="app-global-footer">
+    <div class="footer-links-row">
+      <a href="javascript:void(0)" class="footer-legal-link" id="btn-open-terms">Regulamin Serwisu</a>
+      <span class="sep">•</span>
+      <a href="javascript:void(0)" class="footer-legal-link" id="btn-open-privacy">Polityka Prywatności i RODO</a>
+      <span class="sep">•</span>
+      <span>Kontakt: <strong>margrab7@o2.pl</strong></span>
+    </div>
+    <div class="footer-disclaimer-box">
+      <strong>Nota prawna (Disclaimer):</strong> Narzędzie ma charakter edukacyjny, rozwojowy i rozrywkowy (self-discovery). Uzyskane wyniki nie stanowią diagnozy psychologicznej, psychiatrycznej ani medycznej w rozumieniu przepisów prawa. System nie jest powiązany ani certyfikowany przez The Myers-Briggs Company ani Gallup, Inc. Wszelkie prawa zastrzeżone.
+    </div>
+  </footer>
+
+  <!-- ================= MODAL: REGULAMIN SERWISU ================= -->
+  <div class="modal-overlay" id="modal-terms-overlay">
+    <div class="modal-content-box legal-modal-box">
+      <div class="modal-top-bar">
+        <div style="font-weight: 800; color: #fff; font-size: 16px;">Regulamin Serwisu PSYCHE.OS</div>
+        <button class="btn-ghost" id="btn-close-terms" type="button">✕</button>
+      </div>
+      <div class="modal-body-scroll legal-text-content">
+        <h3>1. Postanowienia Ogólne i Dane Sprzedawcy</h3>
+        <p>Niniejszy Regulamin określa zasady korzystania z autonomicznej platformy psychometryczno-edukacyjnej PSYCHE.OS oraz zasady nabywania dostępu do pełnego raportu analitycznego. Właścicielem serwisu i usługodawcą jest <strong>PSYCHE.OS Intelligence</strong> (kontakt elektroniczny: <strong>margrab7@o2.pl</strong>). Korzystanie z serwisu lub złożenie zamówienia oznacza akceptację niniejszego Regulaminu.</p>
+        
+        <h3>2. Charakter Narzędzia i Wyłączenie Odpowiedzialności Medycznej</h3>
+        <p>Prezentowane wyniki, wykresy, opisy i interpretacje typologiczne mają charakter wyłącznie edukacyjny, doradczy i samopoznawczy (self-discovery). Nie stanowią one porady psychologicznej, diagnozy klinicznej, orzeczenia psychiatrycznego ani świadczenia zdrowotnego w rozumieniu ustawy z dnia 15 kwietnia 2011 r. o działalności leczniczej. Użytkownik podejmuje wszelkie decyzje życiowe i zawodowe na własną odpowiedzialność.</p>
+        
+        <h3>3. Usługi Płatne, Ceny i Dyrektywa Omnibus</h3>
+        <p>Podstawowy wynik (4-literowy kod typu bazowego) jest udostępniany nieodpłatnie. Dostęp do pełnego raportu 64-typowego, 8 funkcji Cienia Beebe'a, dopasowania 200+ postaci oraz Matrycy 34 Talentów stanowi odpłatną treść cyfrową. Ceny podawane są w złotych polskich (PLN) jako ceny brutto. Płatności realizowane są za pośrednictwem certyfikowanego operatora płatności Stripe Payments (zgodność z PCI-DSS). Zgodnie z dyrektywą Omnibus, w każdym przypadku ogłoszenia obniżki ceny obok ceny promocyjnej uwidacznia się informację o najniższej cenie tej usługi, która obowiązywała w okresie 30 dni przed wprowadzeniem obniżki.</p>
+        
+        <h3>4. Prawo do Odstąpienia od Umowy (Art. 38 pkt 13 Ustawy o Prawach Konsumenta)</h3>
+        <p>Zgodnie z art. 38 pkt 13 Ustawy z dnia 30 maja 2014 r. o prawach konsumenta, prawo do odstąpienia od umowy zawartej na odległość bez podania przyczyny <strong>nie przysługuje konsumentowi</strong> w odniesieniu do umów o dostarczanie treści cyfrowych niedostarczanych na nośniku materialnym, jeżeli spełnianie świadczenia rozpoczęło się za wyraźną i uprzednią zgodą konsumenta przed upływem terminu do odstąpienia od umowy i po poinformowaniu go przez przedsiębiorcę o utracie prawa odstąpienia od umowy.</p>
+        
+        <h3>5. Procedura Składania i Rozpatrywania Reklamacji</h3>
+        <p>Użytkownik ma prawo do złożenia reklamacji dotyczącej działania platformy lub problemów z dostępem do nabytej treści cyfrowej drogą elektroniczną na adres e-mail: <strong>margrab7@o2.pl</strong>. Zgłoszenie powinno zawierać identyfikator transakcji lub adres e-mail użyty podczas płatności oraz opis problemu. Sprzedawca ustosunkuje się do złożonej reklamacji w terminie do <strong>14 dni kalendarzowych</strong> od momentu jej doręczenia.</p>
+        
+        <h3>6. Prawa Autorskie i Zastrzeżenie Znaków Towarowych</h3>
+        <p>Architektura oprogramowania, autorskie algorytmy normalizacji oraz opisy typów podlegają ochronie prawa autorskiego. Narzędzie wykorzystuje publicznie dostępne, akademickie koncepcje psychologiczne Carla Gustava Junga, Costy i McCrae (OCEAN), Johna Beebe'a oraz Carol Pearson. Narzędzie nie jest powiązane, licencjonowane, sponsorowane ani certyfikowane przez The Myers-Briggs Company (właściciela znaku towarowego MBTI®) ani przez Gallup, Inc. (właściciela znaków CliftonStrengths® / Gallup®). Wszelkie odwołania służą wyłącznie celom porównawczym i edukacyjnym.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: POLITYKA PRYWATNOŚCI I RODO ================= -->
+  <div class="modal-overlay" id="modal-privacy-overlay">
+    <div class="modal-content-box legal-modal-box">
+      <div class="modal-top-bar">
+        <div style="font-weight: 800; color: #fff; font-size: 16px;">Polityka Prywatności i Ochrony Danych (RODO)</div>
+        <button class="btn-ghost" id="btn-close-privacy" type="button">✕</button>
+      </div>
+      <div class="modal-body-scroll legal-text-content">
+        <h3>1. Administrator Danych Osobowych</h3>
+        <p>Administratorem danych osobowych przetwarzanych w ramach serwisu jest <strong>PSYCHE.OS Intelligence</strong>. Kontakt we wszelkich sprawach dotyczących danych osobowych: <strong>margrab7@o2.pl</strong>.</p>
+        
+        <h3>2. Zakres i Cele Przetwarzania Danych</h3>
+        <p>Serwis działa w architekturze client-side / offline. Odpowiedzi z testu są przetwarzane w lokalnej pamięci przeglądarki użytkownika. W przypadku realizacji płatności za pośrednictwem operatora Stripe dane transakcyjne (w tym adres e-mail) są przetwarzane wyłącznie w celu wykonania umowy i udostępnienia cyfrowej usługi (art. 6 ust. 1 lit. b RODO) oraz wypełnienia obowiązków prawno-podatkowych (art. 6 ust. 1 lit. c RODO).</p>
+        
+        <h3>3. Bezpieczeństwo i Brak Profilowania Reklamowego</h3>
+        <p>Serwis nie korzysta z zewnętrznych trackerów reklamowych, nie tworzy behawioralnych profili marketingowych ani nie odsprzedaje danych podmiotom trzecim. Wszelkie transakcje są zabezpieczone 256-bitowym szyfrowaniem SSL realizowanym bezpośrednio przez infrastrukturę Stripe Payments.</p>
+        
+        <h3>4. Prawa Użytkownika</h3>
+        <p>Każdej osobie, której dane dotyczą, przysługuje prawo dostępu do treści swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania oraz wniesienia sprzeciwu. Wnioski w tym zakresie można składać na adres e-mail: <strong>margrab7@o2.pl</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL WYŚWIETLANIA RAPORTU (ŚCIŚLE 5 SEKCJI) ================= -->
+  <div class="modal-overlay" id="report-modal-overlay">
+    <div class="modal-content-box">
+      <div class="modal-top-bar">
+        <div style="font-weight: 800; color: #fff; font-size: 16px;">
+          Podgląd Raportu Diagnostycznego (Ściśle 5 Sekcji)
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn-report-download" id="btn-print-modal-report" type="button" style="padding: 6px 14px; font-size: 12.5px;">
+            🖨️ Drukuj / Zapisz do PDF
+          </button>
+          <button class="btn-ghost" id="btn-download-modal-html" type="button" style="padding: 6px 14px; font-size: 12.5px;">
+            💾 Pobierz Plik HTML
+          </button>
+          <button class="btn-ghost" id="btn-close-report-modal" type="button" style="padding: 6px 12px; font-size: 14px;">✕</button>
+        </div>
+      </div>
+      <div class="modal-body-scroll" id="report-modal-scroll-content">
+        <!-- Wypełniane przez REPORT_MODULE -->
+      </div>
+    </div>
+  </div>
+
+  <!-- UKRYTY KONTENER DO BEZPOŚREDNIEGO DRUKOWANIA -->
+  <div id="report-print-container"></div>
+
+  <!-- PŁYWAJĄCY TOOLTIP PSYCHOMETRYCZNY -->
+  <div id="psyche-floating-tooltip" class="psyche-floating-tooltip"></div>
+
+  <!-- MODUŁY SKRYPTÓW JS -->
+  <script src="js/config.js"></script>
+  <script src="js/gallup.js"></script>
+  <script src="js/celebrities.js"></script>
+  <script src="js/knowledge.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
