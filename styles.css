@@ -1478,10 +1478,35 @@ body {
   gap: 8px;
 }
 
+.paywall-gate-card.is-unlocked-only {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0;
+  margin-bottom: 24px;
+}
+
+.paywall-gate-card.is-unlocked-only .gate-unlocked-state {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
 .admin-status-msg {
   font-size: 12px;
   margin-top: 8px;
   min-height: 16px;
+}
+
+.admin-status-msg.error {
+  color: #f87171;
+  font-weight: 600;
+}
+
+.admin-status-msg.success {
+  color: var(--color-emerald);
+  font-weight: 700;
 }
 
 .gate-input {

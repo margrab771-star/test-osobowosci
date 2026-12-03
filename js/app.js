@@ -60,6 +60,7 @@
 
     // Stripe Paywall & Omnibus
     paywallGateCard: document.getElementById('paywall-gate-card'),
+    paywallLockedBody: document.getElementById('paywall-locked-body'),
     paywallOldPrice: document.getElementById('paywall-old-price'),
     paywallCurrentPrice: document.getElementById('paywall-current-price'),
     paywallOmnibusText: document.getElementById('paywall-omnibus-text'),
@@ -137,14 +138,144 @@
   };
 
   /**
-   * Funkcje kryptograficzne SHA-256
+   * Funkcje kryptograficzne SHA-256 (z pełnym wsparciem offline / file:// bez crypto.subtle)
    */
+  function sha256Fallback(ascii) {
+    const rightRotate = (value, amount) => (value >>> amount) | (value << (32 - amount));
+    const maxWord = Math.pow(2, 32);
+    const result = [];
+    const words = [];
+    const utf8Bytes = new TextEncoder().encode(ascii);
+    const bitLength = utf8Bytes.length * 8;
+
+    const hash = [
+      0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+      0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+    ];
+    const k = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+
+    for (let i = 0; i < utf8Bytes.length; i++) {
+      words[i >> 2] |= utf8Bytes[i] << ((3 - (i % 4)) * 8);
+    }
+    words[utf8Bytes.length >> 2] |= 0x80 << ((3 - (utf8Bytes.length % 4)) * 8);
+    words[(((utf8Bytes.length + 8) >> 6) << 4) + 14] = Math.floor(bitLength / maxWord);
+    words[(((utf8Bytes.length + 8) >> 6) << 4) + 15] = bitLength;
+
+    for (let j = 0; j < words.length;) {
+      const w = words.slice(j, (j += 16));
+      const oldHash = hash.slice(0);
+
+      for (let i = 0; i < 64; i++) {
+        const w15 = w[i - 15];
+        const w2 = w[i - 2];
+
+        const a = hash[0];
+        const e = hash[4];
+        const temp1 = hash[7]
+          + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+          + ((e & hash[5]) ^ ((~e) & hash[6]))
+          + k[i]
+          + (w[i] = (i < 16) ? (w[i] | 0) : (
+            (w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0
+          ));
+
+        const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+          + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+
+        hash.unshift((temp1 + temp2) | 0);
+        hash[4] = (hash[4] + temp1) | 0;
+        hash.pop();
+      }
+
+      for (let i = 0; i < 8; i++) {
+        hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+    }
+
+    for (let i = 0; i < 8; i++) {
+      for (let j = 3; j + 1; j--) {
+        const b = (hash[i] >> (j * 8)) & 255;
+        result.push((b < 16 ? '0' : '') + b.toString(16));
+      }
+    }
+    return result.join('');
+  }
+
   async function computeSha256(str) {
-    const encoder = new TextEncoder();
-    const data = encoder.encode(str);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    if (window.crypto && window.crypto.subtle) {
+      try {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(str);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch (e) {
+        return sha256Fallback(str);
+      }
+    }
+    return sha256Fallback(str);
+  }
+
+  /**
+   * Weryfikuje kod bezpłatnego dostępu do pełnych wyników (bez konieczności płatności)
+   */
+  async function isValidFreeAccessCode(rawValue) {
+    const trimmed = (rawValue || '').trim();
+    if (!trimmed) return false;
+
+    const plainCodes = window.PSYCHE_CONFIG?.FREE_ACCESS_CODES || [];
+    if (plainCodes.includes(trimmed)) return true;
+
+    const hashes = window.PSYCHE_CONFIG?.FREE_ACCESS_CODE_HASHES || [
+      '88866971e72de3444043d0059e9dfd8623d54dd44276b8b9da48ab8c556a9661'
+    ];
+    const enteredHash = await computeSha256(trimmed);
+    return hashes.includes(enteredHash);
+  }
+
+  /**
+   * Natychmiastowe odblokowanie wyników bez płatności (po podaniu poprawnego kodu dostępu)
+   */
+  function unlockResultsFree() {
+    try {
+      localStorage.removeItem('psyche_auth_hash');
+      localStorage.setItem('psyche_unlocked', 'true');
+    } catch (e) {}
+    state.isUnlocked = true;
+
+    if (DOM.inputDiscountCode) DOM.inputDiscountCode.value = '';
+    if (DOM.inputVerifyCode) DOM.inputVerifyCode.value = '';
+    if (DOM.discountFeedbackMsg) {
+      DOM.discountFeedbackMsg.className = 'discount-feedback success';
+      DOM.discountFeedbackMsg.textContent = '';
+    }
+    if (DOM.adminStatusMsg) {
+      DOM.adminStatusMsg.className = 'admin-status-msg success';
+      DOM.adminStatusMsg.textContent = '';
+    }
+
+    if (state.lastResult) {
+      revealFullResults(state.lastResult);
+    } else {
+      setLockedState(true);
+    }
+
+    if (DOM.lockedContainer) {
+      DOM.lockedContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   function generateSecureOneTimeCode() {
@@ -394,15 +525,7 @@
    * ŻADNE chronione sekcje NIE są renderowane w DOM przed weryfikacją kodu!
    */
   function renderResults(res) {
-    const isGranted = (localStorage.getItem('psyche_full_access_granted') === 'true' || localStorage.getItem('psyche_unlocked') === 'true');
-    if (isGranted) {
-      state.isUnlocked = true;
-      revealFullResults(res);
-      setLockedState(true);
-      return;
-    }
-
-    // 1. Zwykły użytkownik widzi WYŁĄCZNIE 4-literowy kod bazowy (np. INFP, INTJ, ENTJ)
+    // 1. Zawsze wypełniamy górną kartę 4-literowego typu bazowego (np. INFP, INTJ, ENTJ)
     DOM.mbtiCode.textContent = res.mbtiCode4; // TYLKO 4 LITERY NA GÓRNEJ KARCIE
     DOM.mbtiName.textContent = res.mbtiMeta.name;
     DOM.mbtiTitle.textContent = `„${res.mbtiMeta.archetype}”`;
@@ -411,11 +534,29 @@
       DOM.mbtiDesc.textContent = res.mbtiMeta.desc || 'Twój aparat kognitywny wykazuje silną preferencję dla tego typu bazowego.';
     }
 
+    const isGranted = (localStorage.getItem('psyche_full_access_granted') === 'true' || localStorage.getItem('psyche_unlocked') === 'true');
+    if (isGranted) {
+      state.isUnlocked = true;
+      revealFullResults(res);
+      setLockedState(true);
+      return;
+    }
+
     // Teaser o zablokowanym profilu widoczny
     if (DOM.mbtiLockedTeaser) DOM.mbtiLockedTeaser.style.display = 'block';
 
     // Sekcja postaci schowana przed kodem
     if (DOM.celebSectionWrapper) DOM.celebSectionWrapper.style.display = 'none';
+
+    // Reset komunikatów formularza kodów
+    if (DOM.discountFeedbackMsg) {
+      DOM.discountFeedbackMsg.className = 'discount-feedback';
+      DOM.discountFeedbackMsg.textContent = '';
+    }
+    if (DOM.adminStatusMsg) {
+      DOM.adminStatusMsg.className = 'admin-status-msg';
+      DOM.adminStatusMsg.textContent = '';
+    }
 
     // Wyczyszczenie DOM zablokowanych sekcji (ochrona przed podejrzeniem w DevTools)
     clearProtectedDOM();
@@ -604,6 +745,8 @@
         DOM.lockedContainer.classList.remove('is-locked');
         DOM.lockedContainer.classList.add('is-unlocked');
       }
+      if (DOM.paywallLockedBody) DOM.paywallLockedBody.style.display = 'none';
+      if (DOM.paywallGateCard) DOM.paywallGateCard.classList.add('is-unlocked-only');
       if (DOM.mbtiLockedTeaser) DOM.mbtiLockedTeaser.style.display = 'none';
       if (DOM.gateUnlockedState) DOM.gateUnlockedState.style.display = 'block';
       if (DOM.btnOpenReportModal) {
@@ -616,8 +759,15 @@
         DOM.lockedContainer.classList.add('is-locked');
         DOM.lockedContainer.classList.remove('is-unlocked');
       }
+      if (DOM.paywallLockedBody) DOM.paywallLockedBody.style.display = 'block';
+      if (DOM.paywallGateCard) DOM.paywallGateCard.classList.remove('is-unlocked-only');
       if (DOM.mbtiLockedTeaser) DOM.mbtiLockedTeaser.style.display = 'block';
       if (DOM.gateUnlockedState) DOM.gateUnlockedState.style.display = 'none';
+      if (DOM.btnOpenReportModal) {
+        DOM.btnOpenReportModal.disabled = true;
+        DOM.btnOpenReportModal.style.opacity = '0.5';
+        DOM.btnOpenReportModal.style.cursor = 'not-allowed';
+      }
     }
   }
 
@@ -772,34 +922,37 @@
   }
 
   /**
-   * WERYFIKACJA JEDNORAZOWEGO KODU
+   * WERYFIKACJA KODU DOSTĘPU (BEZ PŁATNOŚCI LUB KOD JEDNORAZOWY)
    */
   async function handleVerifyCode() {
-    const rawVal = DOM.inputVerifyCode.value;
-    const entered = rawVal.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (!entered) {
-      alert('Wpisz otrzymany kod jednorazowy.');
+    const rawVal = DOM.inputVerifyCode ? DOM.inputVerifyCode.value : '';
+    const trimmed = rawVal.trim();
+    if (!trimmed) {
+      if (DOM.adminStatusMsg) {
+        DOM.adminStatusMsg.className = 'admin-status-msg error';
+        DOM.adminStatusMsg.textContent = 'Wpisz kod dostępu.';
+      } else {
+        alert('Wpisz kod dostępu.');
+      }
+      DOM.inputVerifyCode?.focus();
       return;
     }
 
+    const isFreeCode = await isValidFreeAccessCode(trimmed);
+    const normalizedOneTime = trimmed.toUpperCase().replace(/[^A-Z0-9]/g, '');
     const storedHash = localStorage.getItem('psyche_auth_hash');
-    const enteredHash = await computeSha256(entered);
-    const isTestBypass = (entered === 'ADMIN2026');
+    const oneTimeHash = normalizedOneTime ? await computeSha256(normalizedOneTime) : '';
 
-    if (isTestBypass || (storedHash && enteredHash === storedHash)) {
-      // JEDNORAZOWOŚĆ: Natychmiast unieważniamy kod z pamięci
-      localStorage.removeItem('psyche_auth_hash');
-      localStorage.setItem('psyche_unlocked', 'true');
-      state.isUnlocked = true;
-      
-      // Odsłonięcie i dynamiczne wyrenderowanie wyników dopiero po autoryzacji
-      if (state.lastResult) {
-        revealFullResults(state.lastResult);
-      }
-      DOM.lockedContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (isFreeCode || (storedHash && oneTimeHash === storedHash)) {
+      unlockResultsFree();
     } else {
-      alert('Niepoprawny kod autoryzacyjny. Upewnij się, że wpisujesz dokładnie kod przesłany przez administratora (margrab7@o2.pl).');
-      DOM.inputVerifyCode.focus();
+      if (DOM.adminStatusMsg) {
+        DOM.adminStatusMsg.className = 'admin-status-msg error';
+        DOM.adminStatusMsg.textContent = 'Niepoprawny kod dostępu. Sprawdź dokładność wpisu (wielkość liter ma znaczenie).';
+      } else {
+        alert('Niepoprawny kod dostępu. Sprawdź dokładność wpisu (wielkość liter ma znaczenie).');
+      }
+      DOM.inputVerifyCode?.focus();
     }
   }
 
@@ -1129,8 +1282,8 @@
    */
   function openReportModal() {
     if (!state.isUnlocked) {
-      alert('Aby pobrać raport, wprowadź jednorazowy kod dostępu otrzymany od administratora.');
-      DOM.inputVerifyCode.focus();
+      alert('Aby pobrać raport, odblokuj pełne wyniki za pomocą płatności lub kodu dostępu.');
+      DOM.inputDiscountCode?.focus();
       return;
     }
     if (!state.lastResult) return;
@@ -1230,9 +1383,24 @@
       DOM.questionHintBox.style.display = isHidden ? 'block' : 'none';
     });
 
-    // Kod rabatowy Paywall
-    function applyDiscountCode() {
-      const code = (DOM.inputDiscountCode?.value || '').trim().toUpperCase();
+    // Kod rabatowy lub kod bezpłatnego dostępu w Paywallu
+    async function applyDiscountCode() {
+      const rawCode = (DOM.inputDiscountCode?.value || '').trim();
+      if (!rawCode) {
+        if (DOM.discountFeedbackMsg) {
+          DOM.discountFeedbackMsg.className = 'discount-feedback error';
+          DOM.discountFeedbackMsg.textContent = 'Wpisz kod rabatowy lub kod dostępu.';
+        }
+        return;
+      }
+
+      // Sprawdź, czy wpisany kod uprawnia do pełnego bezpłatnego odblokowania wyników
+      if (await isValidFreeAccessCode(rawCode)) {
+        unlockResultsFree();
+        return;
+      }
+
+      const code = rawCode.toUpperCase();
       const validCodes = (window.PSYCHE_CONFIG?.DISCOUNT_CODES || ['START50', 'RABAT50']).map(c => c.toUpperCase());
       if (validCodes.includes(code)) {
         state.isDiscountApplied = true;
@@ -1253,14 +1421,17 @@
       } else {
         if (DOM.discountFeedbackMsg) {
           DOM.discountFeedbackMsg.className = 'discount-feedback error';
-          DOM.discountFeedbackMsg.textContent = 'Nieprawidłowy kod rabatowy. Dostępne kody promocyjne to np. START50 lub RABAT50.';
+          DOM.discountFeedbackMsg.textContent = 'Nieprawidłowy kod. Sprawdź poprawność wpisu (wielkość liter ma znaczenie).';
         }
       }
     }
 
     DOM.btnApplyDiscount?.addEventListener('click', applyDiscountCode);
     DOM.inputDiscountCode?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') applyDiscountCode();
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        return applyDiscountCode();
+      }
     });
 
     // Weryfikacja checkboxów prawnych przed Stripe
@@ -1400,7 +1571,10 @@
     DOM.btnRequestCode?.addEventListener('click', handleRequestCode);
     DOM.btnVerifyCode?.addEventListener('click', handleVerifyCode);
     DOM.inputVerifyCode?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') handleVerifyCode();
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        return handleVerifyCode();
+      }
     });
 
     // Modal Raportu

@@ -10,6 +10,11 @@ window.PSYCHE_CONFIG = {
   
   // Kody promocyjne uprawniające do zniżki 50% (do kwoty 25,00 zł)
   DISCOUNT_CODES: ['START50', 'RABAT50', 'PSYCHE50'],
+
+  // Skróty SHA-256 kodów odblokowujących pełny raport bezpłatnie (bez płatności)
+  FREE_ACCESS_CODE_HASHES: [
+    '88866971e72de3444043d0059e9dfd8623d54dd44276b8b9da48ab8c556a9661'
+  ],
   
   // Linki płatności Stripe Checkout (Payment Links)
   // UWAGA: W środowisku produkcyjnym zastąp poniższe linki swoimi live Payment Links ze Stripe Dashboard

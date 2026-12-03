@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.6">
+  <link rel="stylesheet" href="styles.css?v=3.7">
 </head>
 <body>
 
@@ -224,7 +224,7 @@
               <span class="teaser-lock-icon">🔒</span> Pełna Analiza 64-Typowa i Profil Wektorowy są zablokowane
             </div>
             <p class="mbti-teaser-p">
-              Zidentyfikowano Twój rdzenny typ bazowy. Aby odsłonić <strong>pełny 6-literowy profil behawioralny</strong>, szczegółowy <strong>rozkład 6 osi cech</strong>, <strong>dopasowanie 2 postaci historycznych</strong>, <strong>8 funkcji Cienia Beebe'a</strong> oraz <strong>Matrycę 34 Talentów</strong>, przejdź do poniższej sekcji płatności.
+              Zidentyfikowano Twój rdzenny typ bazowy. Aby odsłonić <strong>pełny 6-literowy profil behawioralny</strong>, szczegółowy <strong>rozkład 6 osi cech</strong>, <strong>dopasowanie 2 postaci historycznych</strong>, <strong>8 funkcji Cienia Beebe'a</strong> oraz <strong>Matrycę 34 Talentów</strong>, przejdź do poniższej sekcji płatności lub wpisz kod dostępu.
             </p>
             <a href="#paywall-gate-card" class="btn-jump-to-gate">Odblokuj Pełny Raport Poniżej ↓</a>
           </div>
@@ -233,6 +233,7 @@
 
       <!-- ================= STRIPE CHECKOUT PAYWALL (ZGODNOŚĆ Z OMNIBUS, PRAWO KONSUMENCKIE, RODO) ================= -->
       <div class="paywall-gate-card" id="paywall-gate-card">
+        <div id="paywall-locked-body">
         <div class="paywall-badge-top">💎 RAPORT PREMIUM • DEKONSTRUKCJA 64 TYPÓW</div>
         <h2 class="paywall-title">Odblokuj Pełną Architekturę Psychodynamiczną</h2>
         <p class="paywall-sub">
@@ -291,11 +292,11 @@
           </div>
         </div>
 
-        <!-- FORMULARZ KODU RABATOWEGO -->
+        <!-- FORMULARZ KODU RABATOWEGO / DOSTĘPU -->
         <div class="discount-code-section">
           <div class="discount-input-group">
-            <input type="text" class="discount-input" id="input-discount-code" placeholder="Kod rabatowy (np. START50)" autocomplete="off" spellcheck="false">
-            <button type="button" class="btn-apply-discount" id="btn-apply-discount">Zastosuj rabat</button>
+            <input type="text" class="discount-input" id="input-discount-code" placeholder="Kod rabatowy lub kod dostępu" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+            <button type="button" class="btn-apply-discount" id="btn-apply-discount">Zastosuj kod</button>
           </div>
           <div class="discount-feedback" id="discount-feedback-msg"></div>
         </div>
@@ -328,18 +329,19 @@
           </div>
         </div>
 
-        <!-- PANEL DOSTĘPU ADMINISTRATORSKIEGO / PROMO -->
+        <!-- PANEL KODU DOSTĘPU BEZ PŁATNOŚCI -->
         <div class="admin-bypass-accordion">
           <button type="button" class="btn-toggle-admin-code" id="btn-toggle-admin-code">
-            Posiadasz kod promocyjny lub dostęp administratorski? Wpisz tutaj ↓
+            Posiadasz kod dostępu? Wpisz go tutaj, aby odblokować wyniki bez płacenia ↓
           </button>
           <div class="admin-code-panel" id="admin-code-panel" style="display: none;">
             <div class="admin-code-row">
-              <input type="text" class="gate-input" id="input-verify-code" placeholder="Wpisz kod (np. ADMIN2026 lub kod z maila)" autocomplete="off" spellcheck="false">
+              <input type="text" class="gate-input" id="input-verify-code" placeholder="Wpisz kod dostępu" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
               <button class="btn-unlock" id="btn-verify-code" type="button">Odblokuj</button>
             </div>
             <div class="admin-status-msg" id="admin-status-msg"></div>
           </div>
+        </div>
         </div>
 
         <!-- BANNER AKTYWNEJ AUTORYZACJI -->
@@ -636,13 +638,13 @@
   <div id="psyche-floating-tooltip" class="psyche-floating-tooltip"></div>
 
   <!-- MODUŁY SKRYPTÓW JS -->
-  <script src="js/config.js"></script>
+  <script src="js/config.js?v=3.7"></script>
   <script src="js/gallup.js"></script>
   <script src="js/celebrities.js"></script>
   <script src="js/knowledge.js"></script>
   <script src="js/questions.js"></script>
   <script src="js/engine.js"></script>
   <script src="js/report.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=3.7"></script>
 </body>
 </html>
